@@ -1,0 +1,386 @@
+/*
+  Stylesheet for my personal website.
+
+  A navy-to-blue band across the top of the page, with the header and every
+  section on their own white card over a pale gray-blue background.
+  Every color lives in the variables below.
+*/
+
+:root {
+  --text: #1d2433;
+  --muted: #5f6b7d;         /* venues, degree names, pronouns, footer */
+  --navy: #16325c;          /* name, headings, buttons */
+  --accent: #2f6fd6;        /* links, tagline, timeline dots, the bar beside each heading */
+  --accent-soft: #e8f0fc;   /* pale blue fill behind dates and interest tags */
+  --rule: #e3e8ef;          /* card borders and the timeline line */
+  --bg: #f7f9fc;            /* page background, a shade darker than the cards so they stand out */
+  --card: #ffffff;
+  /* Two layered shadows: a tight one for a crisp edge and a wide soft one
+     so the cards look lifted off the page. */
+  --shadow: 0 1px 2px rgba(22, 50, 92, 0.06), 0 6px 20px rgba(22, 50, 92, 0.07);
+}
+
+/* Widths include padding and borders. */
+* { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* The blue band behind the top of the page. It sits behind everything
+   (z-index: -1) and is shorter than the header card, so the card overlaps
+   its lower edge. */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 260px;
+  z-index: -1;
+  background: linear-gradient(135deg, #16325c 0%, #2f6fd6 60%, #6fa8f5 100%);
+}
+
+/* 70px of top padding shows a strip of the band above the header card. */
+.page {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 70px 24px 40px;
+}
+
+/* White rounded panel. Used by the header; sections get the same look below. */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+
+/* ---- Header card: photo on the left, name and links on the right ---- */
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 36px;
+  margin-bottom: 30px;
+}
+
+/* flex: 0 0 156px stops the photo from shrinking when the name wraps. */
+.photo {
+  flex: 0 0 156px;
+}
+
+/* Round photo with a white border and a pale blue ring around that. */
+.photo img,
+.photo .initials {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  object-fit: cover;        /* crops to a circle without stretching the image */
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px rgba(22, 50, 92, 0.18);
+}
+
+/* "NS" initials, hidden by default. The img tag's onerror swaps them in
+   if assets/profile.jpg is ever missing, so the header never shows a broken image. */
+.photo .initials {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 2px;
+  letter-spacing: -0.5px;   /* large type looks loose at default spacing */
+}
+
+.tagline {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pronouns {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Email / CV / GitHub / LinkedIn. flex-wrap lets them drop to a second
+   line on narrow screens. */
+.links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Solid navy pills that turn blue and lift 1px on hover. */
+.btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--navy);
+  color: #fff;
+  transition: transform 0.15s, background 0.15s;
+}
+.btn:hover {
+  background: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+/* ---- Sections: each one is its own white card ---- */
+
+section {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 26px 32px;
+  margin-top: 22px;
+}
+
+/* Headings get a short rounded blue bar on their left, drawn by ::before.
+   flex keeps the bar vertically centered against the text. */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 16px;
+}
+h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background: linear-gradient(var(--accent), #6fa8f5);
+}
+
+/* Titles of research projects and projects. */
+h3 {
+  font-size: 1.03rem;
+  font-weight: 650;
+  color: var(--navy);
+  margin: 0 0 2px;
+}
+
+#about p {
+  margin: 0 0 12px;
+}
+
+/* The "Interests" row under the About paragraphs. */
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.interests .label {
+  font-weight: 700;
+  color: var(--navy);
+  margin-right: 4px;
+}
+.tag {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+/* Default spacing for the bullet lists under each research project. */
+ul {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+li {
+  margin-bottom: 6px;
+}
+
+
+/* ---- Dated rows: News, Experience, Leadership, Education, Awards ----
+   Each <li> is a two-column grid: a fixed 170px date column and the entry.
+   minmax(0, 1fr) lets long entries wrap instead of widening the column. */
+
+ul.rows {
+  list-style: none;
+  padding: 0;
+}
+ul.rows li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  column-gap: 16px;
+  margin-bottom: 10px;
+  align-items: start;
+}
+
+/* Dates as small pale blue labels. justify-self: start sizes each label
+   to its text instead of stretching it across the whole column. */
+.date {
+  justify-self: start;
+  padding: 1px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;      /* "Sep 2026 – now" stays on one line */
+}
+
+/* Degree name under each school in Education. */
+.desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ---- Experience as a timeline ----
+   A gray vertical line down the left (the list's ::before) and a hollow
+   blue dot beside each job (each item's ::before). The 22px left padding
+   makes room for both. */
+
+#experience ul.rows {
+  position: relative;
+  padding-left: 22px;
+}
+#experience ul.rows::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--rule);
+}
+#experience ul.rows li {
+  position: relative;
+}
+/* left: -21px pulls the 12px dot back into the padding so it is
+   centered on the line. */
+#experience ul.rows li::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--accent);
+}
+
+
+/* ---- Publications and Presentations ----
+   Each entry is a pale box with a blue bar down its left edge. */
+
+ul.pubs {
+  list-style: none;
+  padding: 0;
+}
+ul.pubs li {
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+}
+
+.pub-title {
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.venue {
+  color: var(--muted);
+}
+
+
+/* ---- Research and Projects ----
+   Each entry is an outlined box inside its section card. On hover the
+   border turns blue and the box picks up the card shadow. */
+
+.project {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.project:hover {
+  border-color: #c9d9f3;
+  box-shadow: var(--shadow);
+}
+.project ul {
+  padding-left: 18px;
+}
+
+/* The "Institution · Advisor · Dates" line under each title. */
+.meta {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+
+/* ---- Phones (640px wide and under) ----
+   The photo moves above the name, cards get less padding, and dates move
+   above their entries so nothing is squeezed into a narrow column. */
+
+@media (max-width: 640px) {
+  .page {
+    padding: 40px 14px;
+  }
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 16px;
+  }
+  section {
+    padding: 20px;
+  }
+  ul.rows li {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+}

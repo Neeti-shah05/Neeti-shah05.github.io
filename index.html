@@ -1,104 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neeti Shah | Home</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neeti Shah</title>
+  <meta name="description" content="Neeti Shah: NLP researcher working on adversarial robustness of text classifiers for cybersecurity and linguistic bias in LLM-based writing systems.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Blue gradient band behind the top of the page. The header card overlaps its lower edge. -->
+  <div class="hero-bg"></div>
+  <main class="page">
 
-  <!-- Banner -->
-  <div class="banner">
-    <img src="banner.png" alt="Website Banner">
-  </div>
+    <!-- Header card: photo on the left; name, tagline, pronouns, location and links on the right.
+         If assets/profile.jpg fails to load, onerror hides it and shows the "NS" initials instead. -->
+    <header class="intro card">
+      <div class="photo">
+        <img src="assets/profile.jpg" alt="Neeti Shah" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="initials" aria-hidden="true">NS</div>
+      </div>
+      <div class="intro-text">
+        <h1>Neeti Shah</h1>
+        <p class="tagline">NLP Researcher · Adversarial Robustness · NLP for Cybersecurity</p>
+        <p class="pronouns">she/her · Los Angeles, CA</p>
+        <p class="links">
+          <a class="btn" href="mailto:neeti@shah.it">Email</a>
+          <a class="btn" href="https://docs.google.com/document/d/1PxiTXucAbTr5WQ12aI_hg3NJQOPdnR4WOON23pkOPdM/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+          <a class="btn" href="https://github.com/Neeti-shah05" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/neeti-shah2" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </header>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <img src="logo.png" alt="Neeti Shah Logo">
-    </div>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="work.html">Work Experience</a>
-      <a href="research.html">Research Papers</a>
-      <a href="conferences.html">Conferences</a>
-      <a href="artwork.html">Artwork</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact Me</a>
-    </nav>
-  </header>
-
-  <!-- Slideshow Section -->
-  <section class="slideshow">
-    <div class="slideshow-container">
-        <div class="slide">
-            <img src="ns1.png" alt="Slide 1">
-        </div>
-        <div class="slide">
-            <img src="ns2.png" alt="Slide 2">
-        </div>
-        <div class="slide">
-            <img src="ns3.png" alt="Slide 3">
-        </div>
-        <div class="slide">
-            <img src="ns4.png" alt="Slide 4">
-        </div>
-    </div>
-</section>
-
-
-  <!-- Main Section -->
-  <main>
-    <section class="about-section">
-      <h1>Welcome to My Website</h1>
+    <!-- About. No heading, so it reads as the opening of the page.
+         The Interests row underneath is styled as pill tags. -->
+    <section id="about">
       <p>
-        Hi, I’m <strong>Neeti Shah</strong>, a creative professional passionate about data science, art, technology, and storytelling.  
-        I hold a double major in IT and English from the University of Massachusetts, Boston, where I developed a unique ability to merge creativity with technology.
+        I’m interested in the intersection of natural language processing and cybersecurity threats.
+        I want to know why text-based models fail when someone is actively trying to fool them, and how to
+        make them hold up.
       </p>
       <p>
-        As the president of the UMass Boston Art Club, I honed my leadership and organizational skills while fostering a creative community. My passion for technology and writing led me to work at the UMass Writing Center, where I assisted students, presented at conferences, and conducted research. 
-        Beyond academics, I organized volunteer trips through Beacon Voyages for Service, fostering collaboration and leadership.
+        My research with Dr. Ajay Parikh at Gujarat Vidyapith, Adversarial Text Attacks on Cyber-Threat
+        Detection Models, tests how small changes to text can fool a cyber-threat classifier, and which
+        lightweight defenses help it hold up. As an undergraduate, my research with my advisor
+        Dr. María Carvajal Regidor at UMass Boston, Multilingual International Students at the Writing Center,
+        studied how expectations about “correct” academic English shape multilingual students’ sense of belonging.
       </p>
       <p>
-        When I’m not coding or painting, I enjoy exploring new cuisines, reading books that expand my horizons, and traveling to scenic destinations. 
-        Feel free to explore my journey, connect with me, and let’s create something extraordinary together!
+        I’m currently doing research with Dr. Raul Ybarra at UMass Boston, Learning to Write for Machines:
+        Multilingual Writers and Linguistic Bias in LLM-Based Writing Systems, and with Dr. Seth Cooper at
+        Northeastern University, Level-Based Description: Probing Stable Semantics in LLM-to-Level-Based
+        Round-Trips. I’m currently working as an R&amp;D Assistant at DNEG.
       </p>
+      <div class="interests">
+        <span class="label">Interests</span>
+        <span class="tag">Adversarial NLP</span>
+        <span class="tag">Robustness Evaluation</span>
+        <span class="tag">NLP Security</span>
+        <span class="tag">Text Classification</span>
+        <span class="tag">Linguistic Bias</span>
+        <span class="tag">Fairness</span>
+        <span class="tag">Evaluation Metrics</span>
+      </div>
     </section>
+
+    <!-- News, newest first. Add new items at the top of the list. -->
+    <section id="news">
+      <h2>News</h2>
+      <ul class="rows">
+        <li><span class="date">Jan 2027</span><span class="what">Presenting at the MLA Annual Convention, Los Angeles.</span></li>
+        <li><span class="date">Oct 2026</span><span class="what">Joined DNEG as a Research &amp; Development Assistant.</span></li>
+        <li><span class="date">Sep 2026</span><span class="what">Started research with Dr. Raul Ybarra at UMass Boston (Learning to Write for Machines: Multilingual Writers and Linguistic Bias in LLM-Based Writing Systems).</span></li>
+        <li><span class="date">Sep 2026</span><span class="what">Started research with Dr. Seth Cooper at Northeastern University (Level-Based Description: Probing Stable Semantics in LLM-to-Level-Based Round-Trips).</span></li>
+        <li><span class="date">2026</span><span class="what">Completed MS in Analytics at Northeastern University.</span></li>
+        <li><span class="date">2026</span><span class="what">Book chapter accepted in Teaching Authentic Thinking in the Age of AI.</span></li>
+        <li><span class="date">Apr 2026</span><span class="what">Presented at UConn (Wicked Problems: Multilingual International Students in Writing Centers) and the University of Missouri (Language and Belonging: Multilingual International Students in the U.S.).</span></li>
+        <li><span class="date">Dec 2025</span><span class="what">Completed research with Dr. Ajay Parikh at Gujarat Vidyapith (Adversarial Text Attacks on Cyber-Threat Detection Models).</span></li>
+      </ul>
+    </section>
+
+    <!-- Publications and manuscripts. Titles are the exact official titles. -->
+    <section id="publications">
+      <h2>Publications &amp; Manuscripts</h2>
+      <ul class="pubs">
+        <li>
+          <span class="pub-title">Adversarial Text Attacks on Cyber-Threat Detection Models: Evaluating BERT-Style Classifier Robustness and Lightweight Defenses</span><br>
+          <span class="authors"><strong>Neeti Shah</strong>, Ajay Parikh</span><br>
+          <span class="venue">Manuscript in preparation</span>
+        </li>
+        <li>
+          <span class="pub-title">Beyond AI-Generated Writing: Writing Centers and the Pedagogy of Authentic Thinking for Multilingual International Students</span><br>
+          <span class="authors"><strong>Neeti Shah</strong></span><br>
+          <span class="venue">In S. Sevcik, T. Kays, &amp; R. Scerbo (Eds.), Teaching Authentic Thinking in the Age of AI: Theory, Pedagogy, and Practice. In press.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Research, newest first: Cooper, Ybarra, Parikh, Carvajal Regidor.
+         Each entry: exact title, then institution, advisor and dates, then one bullet. -->
+    <section id="research">
+      <h2>Research</h2>
+
+      <div class="project">
+        <h3>Level-Based Description: Probing Stable Semantics in LLM-to-Level-Based Round-Trips</h3>
+        <p class="meta">Northeastern University · Advisor: Dr. Seth Cooper · 2026 – present</p>
+        <ul>
+          <li>Built a round-trip pipeline testing whether 25 open-weight models can describe Super Mario and Sokoban levels in text and rebuild them, measuring semantic drift, hallucination, and spatial language to find which descriptions reconstruct levels accurately.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <h3>Learning to Write for Machines: Multilingual Writers and Linguistic Bias in LLM-Based Writing Systems</h3>
+        <p class="meta">UMass Boston · Advisor: Dr. Raul Ybarra · 2026 – present</p>
+        <ul>
+          <li>Leading a mixed-methods NLP study of 20 AI writing tools on 15 student essays, measuring syntactic complexity, edit distance, and semantic similarity to detect when tools change how multilingual writers sound instead of fixing actual errors.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <h3>Adversarial Text Attacks on Cyber-Threat Detection Models</h3>
+        <p class="meta">Gujarat Vidyapith · Advisor: Dr. Ajay Parikh · 2024 – 2025</p>
+        <ul>
+          <li>Pretrained and fine-tuned a 12.9M-parameter BERT-style cyber-threat classifier (90.8% accuracy on 5,200 examples), attacked it with four adversarial text methods including BAE, PWWS, and DeepWordBug, and showed that two lightweight defenses cut BAE’s attack success by about 47%.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <h3>Multilingual International Students at the Writing Center</h3>
+        <p class="meta">UMass Boston · Advisor: Dr. María Carvajal Regidor · 2023 – 2024</p>
+        <ul>
+          <li>Investigated through qualitative analysis how multilingual international students experience writing center support, showing how expectations about “correct” academic English shape their identity, agency, sense of belonging, and whether they seek out and trust writing support.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects outside the research roles. Swap "code coming soon" for a
+         GitHub link once each repository is public. -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Climate Change Adaptation for Boston’s MBTA Urban Rail Infrastructure</h3>
+        <p class="meta">Northeastern University · code coming soon</p>
+        <ul>
+          <li>Combined structured climate data with 25 years (2000–2025) of maintenance logs and reports, using NLP causal extraction into an INDRA knowledge graph to estimate station-level flooding, heat, snow, and sea-level-rise risk across Boston’s MBTA rail network.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <h3>Data Breach Risk Prediction Using Company Metadata</h3>
+        <p class="meta">Northeastern University · code coming soon</p>
+        <ul>
+          <li>Analyzing metadata from multiple companies to predict which organizations face higher data breach risk, engineering features from organizational characteristics and comparing classification models to identify which company attributes are most strongly associated with past breaches.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Conference presentations, newest first. -->
+    <section id="talks">
+      <h2>Presentations</h2>
+      <ul class="pubs">
+        <li>
+          <span class="pub-title">Pedagogies of Care: Multilingual Writing Centers and the Politics of Survival in Academic Spaces</span><br>
+          <span class="venue">MLA Annual Convention, Los Angeles, CA · Jan 2027</span>
+        </li>
+        <li>
+          <span class="pub-title">Language and Belonging: Multilingual International Students in the U.S.</span><br>
+          <span class="venue">Interdisciplinary Migration Studies Institutes’ Student Conference, University of Missouri (online) · Apr 2026</span>
+        </li>
+        <li>
+          <span class="pub-title">Wicked Problems: Multilingual International Students in Writing Centers</span><br>
+          <span class="venue">21st Conference on the Teaching of Writing, University of Connecticut · Apr 2026</span>
+        </li>
+        <li>
+          <span class="pub-title">The Role of the Writing Center for Multilingual International Students</span><br>
+          <span class="venue">Northeast Writing Centers Association Conference, University of New Hampshire · Apr 2023</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Experience. One line per role: organization, title, advisor where there is one. -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <ul class="rows">
+        <li><span class="date">Oct 2026 – now</span><span class="what"><strong>DNEG</strong>, Research &amp; Development Assistant · Los Angeles</span></li>
+        <li><span class="date">Sep 2026 – now</span><span class="what"><strong>UMass Boston</strong>, External Researcher · Advisor: Dr. Raul Ybarra</span></li>
+        <li><span class="date">Sep 2026 – now</span><span class="what"><strong>Northeastern University</strong>, Volunteer Researcher · Advisor: Dr. Seth Cooper</span></li>
+        <li><span class="date">Jan – Apr 2026</span><span class="what"><strong>Northeastern University Writing Center</strong>, Writing Center Tutor</span></li>
+        <li><span class="date">Dec 2024 – Dec 2025</span><span class="what"><strong>Gujarat Vidyapith</strong>, Research Assistant · Advisor: Dr. Ajay Parikh</span></li>
+        <li><span class="date">Dec 2024 – Feb 2025</span><span class="what"><strong>Ruvision Ventures</strong>, Data Science Intern</span></li>
+        <li><span class="date">Apr – Jul 2024</span><span class="what"><strong>UMass Boston</strong>, Family Orientation Leader</span></li>
+        <li><span class="date">Sep 2023 – Dec 2024</span><span class="what"><strong>UMass Boston</strong>, Undergraduate Researcher · Advisor: Dr. María Carvajal Regidor</span></li>
+        <li><span class="date">Jul 2023 – Jun 2024</span><span class="what"><strong>Beacon Voyages for Services (BVS)</strong>, Trip Leader</span></li>
+        <li><span class="date">May 2023 – Aug 2024</span><span class="what"><strong>NST Pvt. Ltd.</strong>, Cybersecurity Analyst Intern</span></li>
+        <li><span class="date">Sep 2021 – Jul 2024</span><span class="what"><strong>UMB Art Club</strong>, President (previously Vice President and Social Media Coordinator)</span></li>
+        <li><span class="date">Sep 2022 – Dec 2024</span><span class="what"><strong>UMass Boston Writing Center</strong>, Writing Center Consultant</span></li>
+        <li><span class="date">May – Aug 2022</span><span class="what"><strong>UMass Boston</strong>, Student Orientation Leader</span></li>
+      </ul>
+    </section>
+
+    <!-- Leadership and volunteering, newest first. -->
+    <section id="leadership">
+      <h2>Leadership &amp; Volunteering</h2>
+      <ul class="rows">
+        <li><span class="date">Sep – Dec 2025</span><span class="what"><strong>Rosie’s Place</strong>, Technology Lab Assistant</span></li>
+        <li><span class="date">Jul – Aug 2025</span><span class="what"><strong>Rosie’s Place</strong>, ESOL Instructor</span></li>
+        <li><span class="date">Oct – Dec 2024</span><span class="what"><strong>IT Club, UMass Boston</strong>, Treasurer and Event Coordinator</span></li>
+        <li><span class="date">Mar 2024</span><span class="what"><strong>Schoodic Institute at Acadia National Park</strong>, Team Leader</span></li>
+        <li><span class="date">Aug – Dec 2023</span><span class="what"><strong>First Year Leadership Institute, UMass Boston</strong>, Peer Mentor</span></li>
+        <li><span class="date">Jan – May 2022</span><span class="what"><strong>Desi Student Association, UMass Boston</strong>, Social Media Coordinator</span></li>
+        <li><span class="date">Feb 2021 – Feb 2022</span><span class="what"><strong>Strong Women, Strong Girls</strong>, Mentor</span></li>
+        <li><span class="date">Jun – Aug 2017</span><span class="what"><strong>Palan Seva Sanstha, Vadodara</strong>, Volunteer</span></li>
+        <li><span class="date">Jun – Aug 2017</span><span class="what"><strong>Utkarsh Health Care Foundation</strong>, Volunteer</span></li>
+        <li><span class="date">Apr 2016 – Mar 2017</span><span class="what"><strong>Jagrut Kisaan Kheti Foundation</strong>, Volunteer</span></li>
+      </ul>
+    </section>
+
+    <!-- Education. The degree sits under the school on its own line. -->
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><span class="date">2025 – 2026</span>
+          <span class="what"><strong>Northeastern University</strong><br>
+          <span class="desc">MS in Analytics (Applied Machine Intelligence)</span></span></li>
+        <li><span class="date">2020 – 2024</span>
+          <span class="what"><strong>University of Massachusetts Boston</strong><br>
+          <span class="desc">BS in Information Technology &amp; English</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Awards. -->
+    <section id="awards">
+      <h2>Awards</h2>
+      <ul class="rows">
+        <li><span class="date">2025</span><span class="what">CPS Leaders and Scholars Award, Northeastern University</span></li>
+        <li><span class="date">2020, 2023</span><span class="what">Dean’s List, UMass Boston</span></li>
+      </ul>
+    </section>
+
+    <!-- Footer. Update the month whenever the page changes. -->
+    <footer>
+      <p>Last updated December 2026.</p>
+    </footer>
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-container">
-      <div class="footer-section">
-        <a href="https://neetishah2001.wordpress.com/" target="_blank">
-          <img src="wordpress-logo.png" alt="WordPress Blog">
-        </a>
-        <p>Visit My Blog</p>
-      </div>
-      <div class="footer-section">
-        <a href="https://youtube.com/your-channel" target="_blank">
-          <img src="youtube-logo.png" alt="YouTube">
-        </a>
-        <p>Watch on YouTube</p>
-      </div>
-      <div class="footer-section">
-        <a href="https://github.com/Neeti-shah05" target="_blank">
-          <img src="github-logo.png" alt="GitHub">
-        </a>
-        <p>View My GitHub</p>
-      </div>
-      <div class="footer-section">
-        <a href="contact.html">
-          <img src="email-logo.png" alt="Contact Me">
-        </a>
-        <p>Contact Me</p>
-      </div>
-    </div>
-    <p>© 2024 Neeti Shah. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
